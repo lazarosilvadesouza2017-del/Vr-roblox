@@ -13,7 +13,7 @@ jobs:
           path = "VrRobloxController/app/src/main/java/com/vrbox/roblox/HeadTracker.kt"
           with open(path, "r") as f:
               code = f.read()
-          code = code.replace("prevPts.put(0, 0, kept, 0, m * 2)", "prevPts.put(0, 0, *kept.copyOf(m * 2))")
+          code = code.replace("prevPts.put(0, 0, kept, 0, m * 2)", "prevPts.put(0, 0, kept.copyOf(m * 2))")
           with open(path, "w") as f:
               f.write(code)
           '
