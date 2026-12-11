@@ -7,6 +7,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q VrRobloxController.zip
+      - name: Corrigir erro MatOfPoint2f no HeadTracker.kt
+        run: |
+          python3 -c '
+          path = "VrRobloxController/app/src/main/java/com/vrbox/roblox/HeadTracker.kt"
+          with open(path, "r") as f:
+              lines = f.readlines()
+          print("Linha 86 original:", lines[85])
+          '
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
